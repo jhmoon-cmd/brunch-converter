@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brunch Converter | V7.4</title><style>
+:root{color-scheme:light;--ink:#191f28;--sub:#6b7684;--border:#e5e8eb;--blue:#3182f6;--surface:#fff;--canvas:#f6f7f9;--green:#16835d;--warn:#b54708}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button,textarea,input{font:inherit}button,summary{ -webkit-tap-highlight-color:transparent }
+.shell{max-width:850px;margin:auto;padding:48px 24px 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:35px}
+.identity{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;background:#20252d;color:#fff;border-radius:13px;display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:24px;height:24px}.brand{font-size:19px;font-weight:720;letter-spacing:-.65px;line-height:1.35}.brand-sub{font-size:12px;color:var(--sub);letter-spacing:.1px}.version{color:#78818d;font-size:12px;font-weight:600;white-space:nowrap}
+.hero{margin-bottom:24px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--sub);margin-bottom:8px}.hero h1{font-size:32px;line-height:1.35;letter-spacing:-1.25px;margin:0 0 7px;font-weight:740}.hero p{margin:0;color:var(--sub);font-size:14px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:0 3px 12px rgba(25,31,40,.035)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.section-head h2{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:-.2px;margin:0;font-weight:700}.number{font-size:11px;letter-spacing:.3px;color:#87909c;font-weight:650}.reset{padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:#fff;color:#4e5968;cursor:pointer;font-size:13px;font-weight:650;padding:10px 14px;transition:background .15s,border-color .15s,box-shadow .15s}button:hover:not(:disabled){background:#f4f6f8}button:focus-visible,summary:focus-visible{outline:3px solid #91beff;outline-offset:3px}button:disabled{cursor:default;opacity:.45}#reset{border:0;background:none;font-size:13px;padding:6px 9px;color:var(--sub)}#reset:hover{background:#f2f4f6;color:#191f28}
+.input-wrap{position:relative}textarea{display:block;width:100%;border:1px solid #dfe4ea;border-radius:12px;resize:vertical;padding:18px;color:var(--ink);background:#fafbfc;font-size:14px;line-height:1.8;outline:none;transition:border .15s,box-shadow .15s}#source{height:218px;min-height:140px}textarea::placeholder{color:#8b95a1}textarea:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3182f61a;background:#fff}
+.input-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.muted{color:var(--sub);font-size:13px}p.muted{margin:8px 0}.input-meta .muted{margin:0;font-size:12px}.key{display:inline-flex;align-items:center;gap:3px;color:#8b95a1;font-size:11px;white-space:nowrap}kbd{font:11px/1.2 inherit;font-family:inherit;border:1px solid #e1e5eb;border-bottom-width:2px;padding:3px 5px;border-radius:5px;color:#6b7684;background:white}
+.stats{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:14px 16px;margin-top:14px;background:#f8fafc;border-radius:10px;font-size:13px}.stats>span{color:#6b7684}.stats>b{font-size:13px;font-variant-numeric:tabular-nums}.good{color:var(--green)}.bad{color:var(--warn);font-size:13px}#warning:empty,#status:empty{display:none}#warning{margin:10px 0 0}
+.copy-area{border-top:1px solid #edf0f2;padding-top:19px;margin-top:23px}.copy-area h2{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:-.2px;margin:0 0 13px}.copy-area .primary{background:var(--blue);border-color:var(--blue);color:white;width:100%;height:52px;border-radius:11px;letter-spacing:-.3px;font-size:15px;font-weight:700;display:flex;gap:9px;position:relative}.copy-area .primary:before{content:"";width:17px;height:17px;border:1.7px solid currentColor;border-radius:3px;display:inline-block;box-shadow:-3px -3px 0 -1px #3182f6,-3px -3px 0 .1px currentColor}.copy-area .primary:hover:not(:disabled){background:#1b70e7;border-color:#1b70e7}.copy-area .primary:disabled{background:#e9edf2;border-color:#e9edf2;color:#9aa4b0;opacity:1}.copy-area .primary:disabled:before{box-shadow:-3px -3px 0 -1px #e9edf2,-3px -3px 0 .1px currentColor}.hint{text-align:center;font-size:12px;color:#8b95a1;margin:10px 0 0}.copy-area #status{margin:12px 0 0;font-size:13px;background:#f0f6ff;border:1px solid #dceaff;padding:12px;border-radius:9px;color:#2562ac;font-weight:600}
+.features{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin:18px 0 25px;color:#667180;font-size:12px}.feature{display:flex;gap:5px;align-items:center}.feature svg{width:14px;height:14px;color:#7b8794}
+.advanced{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}.advanced>summary{padding:15px 18px;font-size:13px;font-weight:650;display:flex;align-items:center;gap:8px;color:#4e5968}.advanced>summary svg{width:16px;height:16px;flex-shrink:0}.advanced>summary .summary-text{flex:1}summary{cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:"";width:7px;height:7px;border-right:1.6px solid #8b95a1;border-bottom:1.6px solid #8b95a1;transform:rotate(45deg);margin-left:auto;flex-shrink:0;transition:transform .15s}details[open]>summary:after{transform:rotate(225deg)}.advanced-content{padding:0 18px 18px}.advanced-content>details{border-top:1px solid #eef0f2;padding:11px 0}.advanced-content>details>summary{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#4e5968}.advanced-content>details[open]>summary{margin-bottom:12px}.rules{display:grid;gap:7px;font-size:13px;line-height:1.7;color:#4e5968;padding:10px 12px;background:#f8fafc;border-radius:9px}.rules>div{overflow-wrap:anywhere}.advanced input{width:100%;padding:10px;border:1px solid #dfe4ea;border-radius:9px;outline:none;font-size:13px}.advanced .buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.mono{font:12px/1.55 monospace;min-height:120px}.advanced #links p{margin:7px 0 12px;font-size:13px}.advanced code{font-size:11px;overflow-wrap:anywhere;color:#657184}.fineprint{font-size:12px;color:#818a96;line-height:1.7;margin:14px 0 0}.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 1px 0;font-size:11px;color:#8b95a1}.privacy{display:flex;align-items:center;gap:5px}.privacy svg{width:13px;height:13px}
+@media(max-width:560px){.shell{padding:28px 16px 24px}header{margin-bottom:28px}.hero h1{font-size:26px}.panel{padding:18px;border-radius:15px}#source{height:190px}.input-meta{align-items:flex-start}.key{padding-top:1px}.features{gap:7px 13px}.footer{flex-wrap:wrap}.brand{font-size:17px}.mark{width:38px;height:38px}}
+</style></head>
+<body><main class="shell">
+<header><div class="identity"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="brand">Brunch Converter</div><div class="brand-sub">WordPress &rarr; Brunch</div></div></div><span class="version">V7.4 &middot; UI refresh</span></header>
+<section class="hero"><div class="eyebrow">CONTENT WORKSPACE</div><h1>서식은 그대로, 간편하게.</h1><p>워드프레스 본문을 브런치 발행 양식으로 변환합니다.</p></section>
+<section class="panel" aria-label="Converter">
+<div class="section-head"><h2 id="sourceTitle"><span class="number">01</span>워드프레스 본문</h2><button id="reset">초기화</button></div>
+<div class="input-wrap"><textarea id="source" placeholder="워드프레스 본문을 선택해 Ctrl+C 한 후 여기에 Ctrl+V 하세요." spellcheck="false" aria-labelledby="sourceTitle"></textarea></div>
+<div class="input-meta"><p id="info" class="muted">원본 HTML을 기다리는 중입니다.</p><span class="key"><kbd>Ctrl</kbd> + <kbd>V</kbd></span></div>
+<div class="stats" id="stats" hidden></div><p id="warning" class="bad"></p>
+<div class="copy-area"><h2><span class="number">02</span>브런치용 서식 복사</h2><button class="primary" id="copy" disabled>브런치용 서식 복사</button><p class="hint">복사 후 브런치 글쓰기 화면에서 <kbd>Ctrl</kbd> + <kbd>V</kbd></p><p id="status" role="status"></p></div>
+</section>
+<div class="features"><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>색상 변환</span><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>제목 및 줄바꿈</span><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>이미지 및 링크</span></div>
+<details class="advanced"><summary><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="17" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/></svg><span class="summary-text">변환 규칙 및 상세 설정</span></summary><div class="advanced-content"><details><summary>변환 규칙</summary><div class="rules"><div><b style="color:#2E75B6">#2E75B6</b> → <b style="color:#2E84B6">#2E84B6</b> · 제목 2 (21pt)</div><div><b style="color:#050099">#050099</b> → <b style="color:#5C5CB2">#5C5CB2</b> · 제목 3 (14pt) + 볼드</div><div><span style="color:#FF0000">#FF0000</span> → <span style="color:#EC4C6A">#EC4C6A</span></div><div><span style="background:#FCF8E3">#FCF8E3 배경</span> → <b style="color:#F6665B">#F6665B + 볼드</b> · 배경 제거</div><div>줄바꿈 1회 → 2회 / 2회 → 3회 / 3회 → 5회 / 그 외 유지</div><div>파란색 제목 2 바로 아래 줄바꿈 1회는 유지 / 보라색 제목 3 바로 아래는 모든 줄바꿈 유지</div></div></details><details><summary>상대주소 링크가 있는 경우 (선택)</summary><p class="muted">주소가 / 또는 ./ 로 시작할 때만 원본 게시글 URL을 입력하세요.</p><input id="baseUrl" type="url" placeholder="https://www.mobiinside.co.kr/..." aria-label="Original article URL"></details><details id="linkDetails" hidden><summary>원본 링크 목록 / 링크·줄바꿈 진단</summary><div id="links"></div><div class="buttons"><button id="diagnose" disabled>링크·줄바꿈 진단 결과 복사</button></div><p class="muted">원본·변환 링크 태그와 줄바꿈 계산 내역(앞뒤 문장 및 추가 횟수)을 비교합니다. 브런치 발행 화면은 직접 확인해야 합니다.</p></details><details><summary>변환 HTML 확인</summary><textarea id="result" class="mono" readonly></textarea></details><div class="buttons"><button id="rawCopy" disabled>원본 그대로 복사 (진단용)</button></div><p class="fineprint">개수 비교는 클립보드에서 읽은 HTML과 변환 HTML 기준입니다. 표·목록·이미지 캡션은 원본 구조를 우선 유지하며 그 안의 줄바꿈과 색상 변환은 적용하지 않을 수 있습니다. 실제 브런치 삽입 결과를 보장하지 않습니다. 브라우저는 네이티브 클립보드의 일부 메타데이터와 이미지 바이너리를 다시 복사할 수 없을 수 있습니다.</p></div></details>
+<footer class="footer"><span class="privacy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>본문은 브라우저 내부에서 처리됩니다.</span><span>V7.4 &middot; Local processing</span></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const markerStart='<!--StartFragment-->',markerEnd='<!--EndFragment-->';
+const P_STYLE='-webkit-font-smoothing: antialiased; backface-visibility: hidden; font-family: "Noto Sans DemiLight", "Malgun Gothic", sans-serif; margin: 0px auto; padding: 0px; text-rendering: inherit; width: auto; font-size: 11pt; letter-spacing: 0.8px; line-height: 22pt; white-space: pre-wrap; min-width: auto; text-align: left; color: rgb(51, 51, 51); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;';
+const COLOR_MAP=new Map([['rgb(46, 117, 182)','#2E84B6'],['rgb(5, 0, 153)','#5C5CB2'],['rgb(255, 0, 0)','#EC4C6A']]);
+const HIGHLIGHT='rgb(252, 248, 227)', CORAL='#F6665B', BLUE='rgb(46, 132, 182)', PURPLE='rgb(92, 92, 178)';
+function split(html){const a=html.indexOf(markerStart),b=html.lastIndexOf(markerEnd);if(a>=0&&b>a)return {prefix:html.slice(0,a+markerStart.length),fragment:html.slice(a+markerStart.length,b),suffix:html.slice(b)};const doc=new DOMParser().parseFromString(html,'text/html');return {prefix:'<html><body>'+markerStart,fragment:doc.body.innerHTML,suffix:markerEnd+'</body></html>'};}
+function normalizedColor(value){if(!value)return '';const el=document.createElement('span');el.style.color=value;return el.style.color||'';}
+function transparent(value){return !value||value==='transparent'||/^rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(value);}
+function white(value){return ['white','#fff','#ffffff','rgb(255, 255, 255)'].includes(value);}
+function convert(html,baseUrl=""){
+ const parts=split(html), source=document.createElement('template');source.innerHTML=parts.fragment;
+ const root=source.content, doc=root.ownerDocument;
+ const out=doc.createElement('div'), colors=new Set(), backgrounds=new Set(), notes=new Set();
+ const mediaEntries=[];
+ const blueHeadings=new WeakSet(), purpleHeadings=new WeakSet();
+ const spacingDiagnostics=[];
+ const mediaTags=new Set(['IFRAME','OBJECT','EMBED','VIDEO','AUDIO']);
+ const inputCounts={images:root.querySelectorAll('img').length,links:root.querySelectorAll('a[href]').length,media:root.querySelectorAll('iframe,object,embed,video,audio').length};
+ function safeUrl(value,kind='link'){
+  value=(value||'').trim();if(!value)return '';
+  if(kind==='image'&&/^data:image\/(?:png|jpeg|jpg|gif|webp|avif|bmp);base64,[a-z0-9+/=\s]+$/i.test(value))return value;
+  if(kind==='link'&&/^mailto:/i.test(value))return value;
+  if(kind==='link'&&value.startsWith('#')&&!baseUrl)return value;
+  try{const u=baseUrl?new URL(value,baseUrl):value.startsWith('//')?new URL('https:'+value):new URL(value);if(u.protocol==='http:'||u.protocol==='https:')return u.href;}catch(e){}
+  return '';
+ }
+ const MEDIA='img,picture,iframe,object,embed,video,audio,source,svg,canvas';
+ function cleanClone(el){
+  const clone=el.cloneNode(true);
+  for(const n of [clone,...clone.querySelectorAll('*')]){
+   if(n.matches('script,style,base,meta,link,form,input,button,textarea,select')){n.remove();continue;}
+   for(const a of Array.from(n.attributes))if(/^on/i.test(a.name)||a.name==='srcdoc')n.removeAttribute(a.name);
+   if(n.matches('a[href]')){const h=n.getAttribute('href');if(/^\s*(?:javascript|vbscript|data):/i.test(h))n.removeAttribute('href');else if(baseUrl){const absolute=safeUrl(h);if(absolute)n.setAttribute('href',absolute);}}
+  }
+  return clone;
+ }
+ function copyMedia(el){return cleanClone(el);}
+ const skip=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','VIDEO','AUDIO','INPUT','BUTTON','TEXTAREA','SELECT','LINK','META','NOSCRIPT','TEMPLATE','FORM']);
+ const blockTags=new Set(['P','H1','H2','H3','H4','H5','H6','DIV','SECTION','ARTICLE','MAIN','HEADER','FOOTER','BLOCKQUOTE','LI','UL','OL','FIGURE','FIGCAPTION','TABLE','TBODY','THEAD','TR','TD','TH','PRE','HR']);
+ function highlightOf(el){return normalizedColor(el.style.backgroundColor||el.getAttribute('bgcolor'))===HIGHLIGHT;}
+ function styleOf(el,block,underHighlight){let fg=normalizedColor(el.style.color||el.getAttribute('color')),bg=normalizedColor(el.style.backgroundColor||el.getAttribute('bgcolor'));if(transparent(fg)||(block&&['rgb(34, 34, 34)','rgb(17, 17, 17)','rgb(51, 51, 51)','rgb(0, 0, 0)'].includes(fg)))fg='';if(transparent(bg)||white(bg))bg='';if(el.tagName==='MARK'&&!bg)bg='rgb(255, 255, 0)';if(fg)colors.add(fg);if(bg)backgrounds.add(bg);const hit=bg===HIGHLIGHT;if(hit)bg='';return {fg:hit?CORAL:underHighlight?'':(COLOR_MAP.get(fg)||fg),bg,hit,forceBold:!underHighlight&&fg==='rgb(5, 0, 153)'};}
+ function wrap(tag,frag){const e=doc.createElement(tag);e.append(frag);return e;}
+ function safeSize(value){return /^(?:[0-9]+(?:\.[0-9]+)?(?:px|pt|em|rem|%)|(?:xx-small|x-small|small|medium|large|x-large|xx-large))$/i.test(value||'')?value:'';}
+ function styled(el,frag,block=false,underHighlight=false){const s=styleOf(el,block,underHighlight);const tag=el.tagName;const weight=el.style.fontWeight;const dec=(el.style.textDecorationLine||el.style.textDecoration||'').toLowerCase();
+ if(s.hit||s.forceBold||['B','STRONG'].includes(tag)||weight==='bold'||weight==='bolder'||Number(weight)>=600)frag=wrap('strong',frag);
+ if(['EM','I'].includes(tag)||el.style.fontStyle==='italic')frag=wrap('em',frag);
+ if(tag==='U'||(tag!=='A'&&dec.includes('underline')))frag=wrap('u',frag);
+ if(['S','STRIKE','DEL'].includes(tag)||dec.includes('line-through'))frag=wrap('s',frag);
+ if(tag==='SUB'||tag==='SUP')frag=wrap(tag.toLowerCase(),frag);
+ // Put the original hyperlink at the outermost inline level. Do not nest it in
+ // extra font/underline spans for its own default styling.
+ if(tag==='A'){
+  const raw=el.getAttribute('href')||'';
+  const href=safeUrl(raw)||(!/^\s*(?:javascript|vbscript|data):/i.test(raw)?raw:'');
+  if(!href)return frag;
+  const a=cleanClone(el);a.replaceChildren(frag);a.setAttribute('href',href);
+  // Avoid inherited theme font sizes or default decoration interfering with the link.
+  a.removeAttribute('style');
+  if(s.fg)a.style.color=s.fg;
+  if(s.bg)a.style.backgroundColor=s.bg;
+  if(s.hit||s.forceBold)a.style.fontWeight='bold';
+  if(!safeUrl(raw)&&!raw.startsWith('#')&&!/^mailto:|^tel:/i.test(raw))notes.add('상대주소 링크가 있습니다. 원본 게시글 URL을 입력하면 절대주소로 변환할 수 있습니다.');
+  return a;
+ }
+ const size=block?'':safeSize(el.style.fontSize);
+ if(s.fg||s.bg||size){const span=wrap('span',frag);if(s.fg)span.style.color=s.fg;if(s.bg)span.style.backgroundColor=s.bg;if(size)span.style.fontSize=size;frag=span;}
+ return frag;}
+ function inline(node,underHighlight=false){const frag=doc.createDocumentFragment();if(node.nodeType===3){frag.append(doc.createTextNode(node.nodeValue));return frag;}if(node.nodeType!==1)return frag;const tag=node.tagName;
+ if(node.matches(MEDIA)||tag==='A'&&node.querySelector(MEDIA)){frag.append(copyMedia(node));return frag;}
+ if(skip.has(tag)){notes.add('스크립트나 양식 등 안전하지 않은 요소는 제외했습니다.');return frag;}
+ if(tag==='BR'){frag.append(doc.createElement('br'));return frag;}
+ for(const child of node.childNodes)frag.append(inline(child,underHighlight||highlightOf(node)));return styled(node,frag,blockTags.has(tag),underHighlight);}
+ // Preserve semantic bold AND explicit inline weight on the text-bearing span.
+ // This is a compatibility experiment: the live Brunch save pipeline is not tested.
+ function strengthenBold(root){
+  const isBold=w=>w==='bold'||w==='bolder'||(Number(w)>=600);
+  const isNormal=w=>w==='normal'||w==='lighter'||(w!==''&&Number(w)>0&&Number(w)<600);
+  function visit(node,inherited=false){
+   if(node.nodeType===3){
+    if(!node.nodeValue.trim())return {bold:0,plain:0};
+    if(inherited&&node.parentNode.nodeType===1&&node.parentNode.tagName!=='SPAN'){
+     const span=doc.createElement('span');span.style.fontWeight='bold';node.replaceWith(span);span.append(node);
+    }
+    return {bold:inherited?1:0,plain:inherited?0:1};
+   }
+   if(node.nodeType!==1&&node.nodeType!==11)return {bold:0,plain:0};
+   if(node.nodeType===1&&node.matches(MEDIA))return {bold:0,plain:1};
+   const el=node.nodeType===1?node:null;
+   const w=el?el.style.fontWeight:'';
+   const own=!!el&&(['B','STRONG'].includes(el.tagName)||isBold(w));
+   const active=own||(!isNormal(w)&&inherited);
+   let bold=0,plain=0;
+   for(const child of [...node.childNodes]){const r=visit(child,active);bold+=r.bold;plain+=r.plain;}
+   if(el&&(own||(el.tagName==='SPAN'&&bold>0&&plain===0)))el.style.fontWeight='bold';
+   return {bold,plain};
+  }
+  visit(root);
+ }
+ function paragraph(content,origin){
+  if(origin)content=styled(origin,content,true);
+  const counts={blue:0,purple:0,other:0};
+  function countColors(node,inherited=''){
+   if(node.nodeType===3){if(node.nodeValue.trim())counts[inherited===BLUE?'blue':inherited===PURPLE?'purple':'other']++;return;}
+   if(node.nodeType!==1&&node.nodeType!==11)return;
+   const fg=node.nodeType===1?(normalizedColor(node.style.color)||inherited):inherited;
+   for(const child of node.childNodes)countColors(child,fg);
+  }
+  countColors(content);
+  const allBlue=counts.blue>0&&counts.purple===0&&counts.other===0;
+  const allPurple=counts.purple>0&&counts.blue===0&&counts.other===0;
+  const originalTag=origin&&/^H[1-6]$/.test(origin.tagName)?origin.tagName.toLowerCase():'p';
+  const tag=allBlue?'h2':allPurple?'h3':originalTag;
+  const p=doc.createElement(tag);p.className='wrap_item item_type_text';p.setAttribute('style',P_STYLE);
+  if(tag==='h2'){p.style.fontSize='21pt';p.style.lineHeight='29.5pt';p.style.fontWeight='normal';}
+  else if(tag==='h3'){p.style.fontSize='14pt';p.style.lineHeight='21.5pt';p.style.fontWeight='normal';}
+  else if(tag!=='p'){p.style.fontSize=safeSize(origin.style.fontSize)||({h1:'32px',h4:'20px',h5:'18px',h6:'16px'}[tag]);p.style.lineHeight=origin.style.lineHeight||'1.4';p.style.fontWeight=origin.style.fontWeight||'bold';}
+  const baseSize=origin?safeSize(origin.style.fontSize):'15px';
+  function applySizes(node,inherited=''){
+   if(node.nodeType!==1&&node.nodeType!==11)return;
+   let fg=inherited;
+   if(node.nodeType===1){
+    const own=normalizedColor(node.style.color);fg=own||inherited;
+    if((allBlue&&fg===BLUE)||(allPurple&&fg===PURPLE)){node.style.removeProperty('font-size');}
+    else if(fg===BLUE){
+     if(own===BLUE)node.style.fontSize='21pt';else node.style.removeProperty('font-size');
+    }else if(fg===PURPLE){
+     if(own===PURPLE)node.style.fontSize='14pt';else node.style.removeProperty('font-size');
+    }else if(baseSize&&node.style.fontSize===baseSize){node.style.removeProperty('font-size');}
+    if(node.hasAttribute('style')&&!node.getAttribute('style').trim())node.removeAttribute('style');
+   }
+   for(const child of node.childNodes)applySizes(child,fg);
+  }
+  applySizes(content);
+  strengthenBold(content);
+  p.append(content);if(!p.hasChildNodes())p.append(doc.createElement('br'));out.append(p);
+  if(counts.blue>0&&tag==='h2')blueHeadings.add(p);
+  if(counts.purple>0&&tag==='h3')purpleHeadings.add(p);
+ }
+ function blocks(parent){
+  let pending=doc.createDocumentFragment();
+  function flush(){if(pending.textContent.trim()||pending.querySelector('br,img,a,iframe,video,audio,picture,svg'))paragraph(pending);pending=doc.createDocumentFragment();}
+  for(const node of parent.childNodes){
+   if(node.nodeType===1&&blockTags.has(node.tagName)){
+    flush();const tag=node.tagName;
+    const hasMedia=node.matches(MEDIA)||!!node.querySelector(MEDIA);
+    const hasNestedBlocks=[...node.children].some(x=>blockTags.has(x.tagName));
+    // Keep the original figure, media paragraph and media container intact.
+    // Do not replace image attributes, linked image wrappers or captions.
+    if(['FIGURE','TABLE','UL','OL','PRE','HR','BLOCKQUOTE'].includes(tag)||(hasMedia&&!hasNestedBlocks)||(hasMedia&&['P','H1','H2','H3','H4','H5','H6'].includes(tag))){out.append(cleanClone(node));continue;}
+    if(hasNestedBlocks){blocks(node);continue;}
+    const content=doc.createDocumentFragment();for(const child of node.childNodes)content.append(inline(child,highlightOf(node)));paragraph(content,node);
+   }else if(node.nodeType===1&&(node.matches(MEDIA)||node.matches('a')&&node.querySelector(MEDIA))){flush();out.append(copyMedia(node));}
+   else{pending.append(inline(node));}
+  }flush();
+ }
+ blocks(root);
+ // Explicit line breaks and blank paragraphs are counted first. A block
+ // boundary counts as one only when no explicit break represents that gap.
+ // Keep preserved media/list/table contents untouched.
+ function expandLineBreaks(){
+  const target=n=>n===1?2:n===2?3:n===3?5:n;
+  const isFlow=el=>/^(P|H[1-6])$/.test(el.tagName)&&el.classList.contains('wrap_item')&&!el.querySelector(MEDIA);
+  function tokens(el){
+   const items=[];
+   function visit(n){
+    if(n.nodeType===3){
+     const parts=n.nodeValue.matchAll(/\r\n|\r|\n|[^\r\n]+/g);
+     for(const m of parts){
+      if(/^[\r\n]/.test(m[0]))items.push({type:'break',node:n,end:m.index+m[0].length});
+      else if(m[0].trim())items.push({type:'text'});
+     }
+    }else if(n.nodeType===1){
+     if(n.tagName==='BR'){items.push({type:'break',node:n});return;}
+     if(n.matches(MEDIA)){items.push({type:'text'});return;}
+     for(const c of n.childNodes)visit(c);
+    }
+   }
+   visit(el);return items;
+  }
+  const edits=[];
+  const rows=[...out.children].map(el=>{
+   if(!isFlow(el))return {el,blank:0,leading:0,trailing:0};
+   const t=tokens(el);const first=t.findIndex(x=>x.type==='text');
+   if(first<0)return {el,blank:el.tagName==='P'?Math.max(1,t.length):0,leading:0,trailing:0};
+   let last=t.length-1;while(t[last].type!=='text')last--;
+   for(let i=first+1;i<last;){
+    if(t[i].type!=='break'){i++;continue;}
+    const start=i;while(i<last&&t[i].type==='break')i++;
+    const n=i-start, after=target(n), extra=after-n;
+    if(extra)edits.push({token:t[i-1],extra});
+    if(spacingDiagnostics.length<200)spacingDiagnostics.push({kind:'inline',text:el.textContent.trim().slice(0,70),before:n,after});
+   }
+   return {el,blank:0,leading:first,trailing:t.length-1-last};
+  });
+  // Descending offsets keep multiple insertions in a single text node safe.
+  for(const {token,extra} of edits.reverse()){
+   if(token.node.nodeType===3){token.node.insertData(token.end,'\n'.repeat(extra));}
+   else {const frag=doc.createDocumentFragment();for(let j=0;j<extra;j++)frag.append(doc.createElement('br'));token.node.after(frag);}
+  }
+  function addBlank(before,extra){
+   for(let j=0;j<extra;j++){
+    const p=doc.createElement('p');p.className='wrap_item item_type_text';p.setAttribute('style',P_STYLE);p.append(doc.createElement('br'));out.insertBefore(p,before||null);
+   }
+  }
+  let prev=null,blank=0;
+  function gap(next){
+   const trailing=prev?prev.trailing:0, leading=next?next.leading:0;
+   const explicit=trailing+blank+leading;
+   const boundary=!!(prev&&next);
+   const n=explicit||(boundary?1:0);
+   const blue=!!prev&&blueHeadings.has(prev.el), purple=!!prev&&purpleHeadings.has(prev.el);
+   const keep=purple||(blue&&n===1);
+   const after=keep?n:target(n), extra=after-n;
+   if(extra>0)addBlank(next?next.el:null,extra);
+   if(n&&spacingDiagnostics.length<200)spacingDiagnostics.push({kind:'between',previous:prev?.el.textContent.trim().slice(0,70)||'',next:next?.el.textContent.trim().slice(0,70)||'',trailing,blankParagraphs:blank,leading,boundary:boundary&&!explicit?1:0,before:n,after,added:extra,exception:purple?'purple-h3':blue&&n===1?'blue-h2-single':''});
+  }
+  for(const row of rows){if(row.blank){blank+=row.blank;continue;}gap(row);prev=row;blank=0;}
+  gap(null);
+ }
+ expandLineBreaks();
+ const outputCounts={images:out.querySelectorAll('img').length,links:out.querySelectorAll('a[href]').length,media:out.querySelectorAll('iframe,object,embed,video,audio').length};
+ const links=Array.from(root.querySelectorAll('a[href]'),a=>({text:a.textContent.trim()||a.querySelector('img')?.getAttribute('alt')||'이미지 링크',href:a.getAttribute('href'),original:a.outerHTML}));
+ const outputLinks=Array.from(out.querySelectorAll('a[href]'),a=>({text:a.textContent.trim()||a.querySelector('img')?.getAttribute('alt')||'이미지 링크',href:a.getAttribute('href'),html:a.outerHTML}));
+ for(const k of Object.keys(inputCounts))if(inputCounts[k]!==outputCounts[k])notes.add('변환 전후 '+({images:'이미지',links:'링크',media:'영상'}[k])+' 개수가 다릅니다.');
+ return {html:parts.prefix+out.innerHTML+parts.suffix,fragment:out.innerHTML,inputCounts,outputCounts,links,outputLinks,spacingDiagnostics,notes:[...notes]};
+}
+function eventCopy(html,plain){let fired=false;const handler=e=>{if(!e.clipboardData)return;e.preventDefault();e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',plain);fired=true;};const temp=document.createElement('textarea');temp.value=plain||' ';temp.style.cssText='position:fixed;left:-10000px;top:0';document.body.append(temp);temp.select();document.addEventListener('copy',handler,true);try{document.execCommand('copy');}catch{}finally{document.removeEventListener('copy',handler,true);temp.remove();}return fired;}
+
+let saved=null;
+function render(){const r=saved.result;const stats=$('stats');stats.replaceChildren();stats.hidden=false;
+ for(const [k,label] of [['images','이미지'],['links','링크'],['media','영상·오디오']]){const name=document.createElement('span'),val=document.createElement('b');name.textContent=label;val.textContent=r.inputCounts[k]+'개 → '+r.outputCounts[k]+'개';val.className=r.inputCounts[k]===r.outputCounts[k]?'good':'bad';stats.append(name,val);}
+ $('info').textContent='HTML 수집 및 변환 완료 · V7.4 줄바꿈 규칙 적용';$('warning').textContent=r.notes.join(' ');$('result').value=r.html;$('copy').disabled=false;$('rawCopy').disabled=false;
+ $('links').replaceChildren();$('linkDetails').hidden=false;$('diagnose').disabled=false;
+ if(!r.links.length){$('links').textContent='원본 클립보드 HTML에서 링크를 발견하지 못했습니다.';}
+ for(const link of r.links){const d=document.createElement('p');const title=document.createElement('b');title.textContent=link.text;const address=document.createElement('code');address.textContent=link.href;d.append(title,document.createElement('br'),address);$('links').append(d);}
+}
+function reconvert(){if(!saved)return;try{saved.result=convert(saved.html,$('baseUrl').value.trim());render();}catch(e){$('warning').textContent='변환 오류: '+e.message;$('copy').disabled=true;}}
+$('source').addEventListener('paste',e=>{e.preventDefault();const html=e.clipboardData.getData('text/html'),plain=e.clipboardData.getData('text/plain');$('source').value=plain;$('status').textContent='';if(!html){saved=null;$('info').textContent='HTML 서식이 없는 텍스트입니다. 워드프레스에서 본문을 다시 복사하세요.';$('copy').disabled=true;$('rawCopy').disabled=true;$('stats').hidden=true;$('result').value='';$('linkDetails').hidden=true;return;}saved={html,plain,result:null};reconvert();});
+$('source').addEventListener('input',()=>{saved=null;$('copy').disabled=true;$('rawCopy').disabled=true;$('stats').hidden=true;$('linkDetails').hidden=true;$('result').value='';$('warning').textContent='';$('info').textContent='원본을 다시 붙여넣어 주세요.';});
+$('baseUrl').addEventListener('change',reconvert);
+async function copy(raw=false){if(!saved||(!raw&&!saved.result))return;const html=raw?saved.html:saved.result.html,plain=saved.plain;let ok=eventCopy(html,plain);if(!ok){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);ok=true;}catch{}}$('status').textContent=ok?(raw?'원본 HTML 재복사 완료. ':'브런치용 HTML 복사 완료. ')+'브런치 글쓰기 화면에 Ctrl+V 하세요.':'복사 실패. 브라우저 클립보드 권한을 확인해 주세요.';}
+$('copy').addEventListener('click',()=>copy(false));$('rawCopy').addEventListener('click',()=>copy(true));$('reset').addEventListener('click',()=>location.reload());
+$('diagnose').addEventListener('click',async()=>{if(!saved?.result)return;const r=saved.result;const text=JSON.stringify({version:'V7.4',counts:{before:r.inputCounts,after:r.outputCounts},sourceLinks:r.links,convertedLinks:r.outputLinks,spacing:r.spacingDiagnostics,notes:r.notes},null,2);let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();} $('status').textContent=ok?'링크·줄바꿈 진단 결과 복사 완료. 채팅창에 붙여넣어 주세요.':'복사 실패';});
+</script></body></html>
