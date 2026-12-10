@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brunch Converter | V7.16</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brunch Converter | V7.19</title><style>
 :root{color-scheme:light;--ink:#191f28;--sub:#6b7684;--border:#e5e8eb;--blue:#3182f6;--surface:#fff;--canvas:#f6f7f9;--green:#16835d;--warn:#b54708}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
@@ -19,20 +19,21 @@ button{display:inline-flex;align-items:center;justify-content:center;border:1px 
 .features{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin:18px 0 25px;color:#667180;font-size:12px}.feature{display:flex;gap:5px;align-items:center}.feature svg{width:14px;height:14px;color:#7b8794}
 .advanced{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}.advanced>summary{padding:15px 18px;font-size:13px;font-weight:650;display:flex;align-items:center;gap:8px;color:#4e5968}.advanced>summary svg{width:16px;height:16px;flex-shrink:0}.advanced>summary .summary-text{flex:1}summary{cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:"";width:7px;height:7px;border-right:1.6px solid #8b95a1;border-bottom:1.6px solid #8b95a1;transform:rotate(45deg);margin-left:auto;flex-shrink:0;transition:transform .15s}details[open]>summary:after{transform:rotate(225deg)}.advanced-content{padding:0 18px 18px}.advanced-content>details{border-top:1px solid #eef0f2;padding:11px 0}.advanced-content>details>summary{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#4e5968}.advanced-content>details[open]>summary{margin-bottom:12px}.rules{display:grid;gap:7px;font-size:13px;line-height:1.7;color:#4e5968;padding:10px 12px;background:#f8fafc;border-radius:9px}.rules>div{overflow-wrap:anywhere}.advanced input{width:100%;padding:10px;border:1px solid #dfe4ea;border-radius:9px;outline:none;font-size:13px}.advanced .buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.mono{font:12px/1.55 monospace;min-height:120px}.advanced #links p{margin:7px 0 12px;font-size:13px}.advanced code{font-size:11px;overflow-wrap:anywhere;color:#657184}.fineprint{font-size:12px;color:#818a96;line-height:1.7;margin:14px 0 0}.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 1px 0;font-size:11px;color:#8b95a1}.privacy{display:flex;align-items:center;gap:5px}.privacy svg{width:13px;height:13px}
 @media(max-width:560px){.shell{padding:28px 16px 24px}header{margin-bottom:28px}.hero h1{font-size:26px}.panel{padding:18px;border-radius:15px}#source{height:190px}.input-meta{align-items:flex-start}.key{padding-top:1px}.features{gap:7px 13px}.footer{flex-wrap:wrap}.brand{font-size:17px}.mark{width:38px;height:38px}}
+#stats > span:nth-last-child(2), #stats > b:last-child { display: none; }
 </style><link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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"></head>
 <body><main class="shell">
-<header><div class="identity"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="brand">Brunch Converter</div><div class="brand-sub">WordPress &rarr; Brunch</div></div></div><span class="version">V7.16 &middot; Newsletter</span></header>
+<header><div class="identity"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="brand">Brunch Converter</div><div class="brand-sub">WordPress &rarr; Brunch</div></div></div><span class="version">V7.19 &middot; Newsletter</span></header>
 <section class="hero"><div class="eyebrow">CONTENT WORKSPACE</div><h1>서식은 그대로, 간편하게.</h1><p>워드프레스 본문을 브런치 발행 양식으로 변환합니다.</p></section>
 <section class="panel" aria-label="Converter">
 <div class="section-head"><h2 id="sourceTitle"><span class="number">01</span>워드프레스 본문</h2><button id="reset">초기화</button></div>
 <div class="input-wrap"><textarea id="source" placeholder="워드프레스 본문을 선택해 Ctrl+C 한 후 여기에 Ctrl+V 하세요." spellcheck="false" aria-labelledby="sourceTitle"></textarea></div>
 <div class="input-meta"><p id="info" class="muted">원본 HTML을 기다리는 중입니다.</p><span class="key"><kbd>Ctrl</kbd> + <kbd>V</kbd></span></div>
-<div class="stats" id="stats" hidden></div><p id="warning" class="bad"></p>
+<div class="stats" id="stats" hidden></div><div id="footerFallback" hidden style="margin-top:10px"><button id="confirmFooter" type="button">마지막 이미지를 공통 이미지로 지정</button><p class="muted" style="font-size:12px">마지막 이미지가 공통 이미지인 경우에만 선택하세요.</p></div><p id="warning" class="bad"></p>
 <div class="copy-area"><h2><span class="number">02</span>브런치용 서식 복사</h2><button class="primary" id="copy" disabled>브런치용 서식 복사</button><p class="hint">복사 후 브런치 글쓰기 화면에서 <kbd>Ctrl</kbd> + <kbd>V</kbd></p><p id="status" role="status"></p></div>
 </section>
 <div class="features"><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>색상 변환</span><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>제목 및 줄바꿈</span><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>이미지 및 링크</span></div>
-<details class="advanced"><summary><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="17" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/></svg><span class="summary-text">변환 규칙 및 상세 설정</span></summary><div class="advanced-content"><details><summary>변환 규칙</summary><div class="rules"><div><b style="color:#2E75B6">#2E75B6</b> → <b style="color:#2E84B6">#2E84B6</b> · 제목 2 (21pt)</div><div><b style="color:#050099">#050099</b> → <b style="color:#5C5CB2">#5C5CB2</b> · 제목 3 (14pt) + 볼드</div><div><span style="color:#FF0000">#FF0000</span> → <span style="color:#EC4C6A">#EC4C6A</span></div><div><span style="background:#FCF8E3">#FCF8E3 배경</span> → <b style="color:#F6665B">#F6665B + 볼드</b> · 배경 제거</div><div>본문 맨 앞: 원본 앞 공백·줄바꿈 제거 후 고정 줄바꿈 2회 삽입</div><div>줄바꿈 1회 → 2회 / 2회 → 3회 / 3회 → 5회 / 그 외 유지</div><div>파란색 제목 2 바로 아래 줄바꿈 1회는 유지 / 보라색 제목 3 바로 아래는 모든 줄바꿈 유지</div><div>워드프레스 가로선 → 브런치 구분선 (hr_type_6)</div><div>구분선 위·아래 빈 줄 2회 고정 / 마지막 구분선 바로 아래 빈 줄 0회 (본문 시작·공통 이미지 예외는 유지)</div><div>글 마지막 공통 이미지 (88x317.png / wp-image-42599) 바로 위: 빈 줄 1회 고정</div><div>글 마지막 공통 이미지 바로 아래: 모비인사이드의 뉴스레터 구독 문구 및 링크 자동 추가</div></div></details><details><summary>상대주소 링크가 있는 경우 (선택)</summary><p class="muted">주소가 / 또는 ./ 로 시작할 때만 원본 게시글 URL을 입력하세요.</p><input id="baseUrl" type="url" placeholder="https://www.mobiinside.co.kr/..." aria-label="Original article URL"></details><details id="linkDetails" hidden><summary>원본 링크 목록 / 링크·줄바꿈 진단</summary><div id="links"></div><div class="buttons"><button id="diagnose" disabled>링크·줄바꿈 진단 결과 복사</button></div><p class="muted">원본·변환 링크 태그와 줄바꿈 계산 내역(앞뒤 문장 및 추가 횟수)을 비교합니다. 브런치 발행 화면은 직접 확인해야 합니다.</p></details><details><summary>변환 HTML 확인</summary><textarea id="result" class="mono" readonly></textarea></details><div class="buttons"><button id="rawCopy" disabled>원본 그대로 복사 (진단용)</button></div><p class="fineprint">개수 비교는 클립보드에서 읽은 HTML과 변환 HTML 기준입니다. 표·목록·이미지 캡션은 원본 구조를 우선 유지하며 그 안의 줄바꿈과 색상 변환은 적용하지 않을 수 있습니다. 실제 브런치 삽입 결과를 보장하지 않습니다. 브라우저는 네이티브 클립보드의 일부 메타데이터와 이미지 바이너리를 다시 복사할 수 없을 수 있습니다.</p></div></details>
-<footer class="footer"><span class="privacy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>본문은 브라우저 내부에서 처리됩니다.</span><span>V7.16 &middot; Local processing</span></footer>
+<details class="advanced"><summary><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="17" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/></svg><span class="summary-text">변환 규칙 및 상세 설정</span></summary><div class="advanced-content"><details><summary>변환 규칙</summary><div class="rules"><div><b style="color:#2E75B6">#2E75B6</b> → <b style="color:#2E84B6">#2E84B6</b> · 제목 2 (21pt)</div><div><b style="color:#050099">#050099</b> → <b style="color:#5C5CB2">#5C5CB2</b> · 제목 3 (14pt) + 볼드</div><div><span style="color:#FF0000">#FF0000</span> → <span style="color:#EC4C6A">#EC4C6A</span></div><div><span style="background:#FCF8E3">#FCF8E3 배경</span> → <b style="color:#F6665B">#F6665B + 볼드</b> · 배경 제거</div><div>본문 맨 앞: 원본 앞 공백·줄바꿈 제거 후 독립된 빈 문단 2개 삽입</div><div>줄바꿈 1회 → 2회 / 2회 → 3회 / 3회 → 5회 / 그 외 유지</div><div>파란색 제목 2 바로 아래 줄바꿈 1회는 유지 / 보라색 제목 3 바로 아래는 모든 줄바꿈 유지</div><div>워드프레스 가로선 → 브런치 구분선 (hr_type_6)</div><div>구분선 위·아래 빈 줄 2회 고정 / 마지막 구분선 바로 아래 빈 줄 0회 (본문 시작·공통 이미지 예외는 유지)</div><div>글 마지막 공통 이미지 (파일명·이미지 ID·88×31 크기·출처 문구로 식별) 바로 위: 빈 줄 1회 고정</div><div>글 마지막 공통 이미지 바로 아래: 뒤쪽 빈 줄 전부 제거 후 뉴스레터 구독 문구 및 링크 자동 추가</div></div></details><details><summary>상대주소 링크가 있는 경우 (선택)</summary><p class="muted">주소가 / 또는 ./ 로 시작할 때만 원본 게시글 URL을 입력하세요.</p><input id="baseUrl" type="url" placeholder="https://www.mobiinside.co.kr/..." aria-label="Original article URL"></details><details id="linkDetails" hidden><summary>원본 링크 목록 / 링크·줄바꿈 진단</summary><div id="links"></div><div class="buttons"><button id="diagnose" disabled>링크·줄바꿈 진단 결과 복사</button></div><p class="muted">원본·변환 링크 태그와 줄바꿈 계산 내역(앞뒤 문장 및 추가 횟수)을 비교합니다. 브런치 발행 화면은 직접 확인해야 합니다.</p></details><details><summary>변환 HTML 확인</summary><textarea id="result" class="mono" readonly></textarea></details><div class="buttons"><button id="rawCopy" disabled>원본 그대로 복사 (진단용)</button></div><p class="fineprint">개수 비교는 클립보드에서 읽은 HTML과 변환 HTML 기준입니다. 표·목록·이미지 캡션은 원본 구조를 우선 유지하며 그 안의 줄바꿈과 색상 변환은 적용하지 않을 수 있습니다. 실제 브런치 삽입 결과를 보장하지 않습니다. 브라우저는 네이티브 클립보드의 일부 메타데이터와 이미지 바이너리를 다시 복사할 수 없을 수 있습니다.</p></div></details>
+<footer class="footer"><span class="privacy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>본문은 브라우저 내부에서 처리됩니다.</span><span>V7.19 &middot; Local processing</span></footer>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -46,14 +47,14 @@ function split(html){const a=html.indexOf(markerStart),b=html.lastIndexOf(marker
 function normalizedColor(value){if(!value)return '';const el=document.createElement('span');el.style.color=value;return el.style.color||'';}
 function transparent(value){return !value||value==='transparent'||/^rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(value);}
 function white(value){return ['white','#fff','#ffffff','rgb(255, 255, 255)'].includes(value);}
-function convert(html,baseUrl=""){
+function convert(html,baseUrl="",confirmLastImage=false){
  const parts=split(html), source=document.createElement('template');source.innerHTML=parts.fragment;
  const root=source.content, doc=root.ownerDocument;
  const out=doc.createElement('div'), colors=new Set(), backgrounds=new Set(), notes=new Set();
  const mediaEntries=[];
  const blueHeadings=new WeakSet(), purpleHeadings=new WeakSet();
  const spacingDiagnostics=[];
- let sharedFooterForNewsletter=null;
+
  const mediaTags=new Set(['IFRAME','OBJECT','EMBED','VIDEO','AUDIO']);
  const inputCounts={images:root.querySelectorAll('img').length,links:root.querySelectorAll('a[href]').length,media:root.querySelectorAll('iframe,object,embed,video,audio').length};
  function safeUrl(value,kind='link'){
@@ -194,6 +195,68 @@ function convert(html,baseUrl=""){
   }flush();
  }
  blocks(root);
+ // Locate the actual last image, not merely the last top-level element.
+ // Keep all image markup unchanged. Only blank tails may be removed.
+ const footerWhitespace=value=>!String(value||'').replace(/[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g,'');
+ const compactFooterText=value=>String(value||'').replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g,'').replace(/\s+/g,' ').trim();
+ function footerBlank(el){
+  if(!el||el.nodeType!==1)return false;
+  if(!/^(P|DIV|SPAN|SECTION|ARTICLE|H[1-6]|BR|WBR|B|STRONG|EM|I|U|S|FONT|FIGCAPTION|FIGURE|BLOCKQUOTE|CENTER|SMALL)$/.test(el.tagName))return false;
+  if(!footerWhitespace(el.textContent)||el.matches(MEDIA+',hr,table,ul,ol,a[href]')||el.querySelector(MEDIA+',hr,table,ul,ol,a[href]'))return false;
+  return [...el.children].every(footerBlank);
+ }
+ function emptyTailNode(n){
+  if(n.nodeType===3)return footerWhitespace(n.nodeValue);
+  if(n.nodeType===8)return true;
+  return footerBlank(n);
+ }
+ function newsletterParagraph(el){
+  return !!el&&/^(P|DIV)$/.test(el.tagName)&&!el.querySelector(MEDIA)&&compactFooterText(el.textContent)===NEWSLETTER_TEXT;
+ }
+ function decoded(value){
+  let v=String(value||'');for(let i=0;i<2;i++){try{const d=decodeURIComponent(v);if(d===v)break;v=d;}catch{break;}}return v;
+ }
+ function imageIdentity(img,block){
+  // Accept the original attachment ID, WordPress resized or renamed-file
+  // suffixes, CDN-encoded filenames, and lazy loading attributes.
+  const filename=/(?:^|[\/\\\s,;="':?&])88x31(?:7)?(?:[-_][a-z0-9]+)*\.(?:png|jpe?g|webp|gif|avif)(?=$|[?#&\s,;"'])/i;
+  const chain=[];for(let el=img;el&&el.nodeType===1;el=el.parentElement){chain.push(el);if(el===block)break;}
+  for(const el of chain){
+   if(el.classList.contains('wp-image-42599')||/^(?:attachment[_-])?42599$/.test(el.id)||['data-id','data-attachment-id','data-image-id','data-attachment_id'].some(k=>el.getAttribute(k)==='42599'))return 'attachment-id';
+   for(const a of el.attributes){
+    if(/^(?:src|srcset|href|alt|title|data-.+)$/.test(a.name)&&filename.test(decoded(a.value)))return 'filename';
+   }
+  }
+  // Exact dimensions of the shared MOBIINSIDE license badge: 88 x 31.
+  // Do not use the misleading 88x317 name as its rendered dimensions.
+  const num=v=>/^\s*\d+(?:\.\d+)?(?:px)?\s*$/i.test(v||'')?Number.parseFloat(v):NaN;
+  const dimensions=[[num(img.getAttribute('width')),num(img.getAttribute('height'))],[num(img.style.width),num(img.style.height)],[num(img.getAttribute('data-width')),num(img.getAttribute('data-height'))]];
+  if(dimensions.some(([w,h])=>w===88&&h===31))return 'badge-size';
+  // The prior paragraph is the standard attribution on syndicated articles.
+  let prev=block.previousElementSibling;while(footerBlank(prev))prev=prev.previousElementSibling;
+  const context=compactFooterText((prev?.textContent||'')+' '+block.textContent);
+  if(/모비인사이드(?:에서|에|를 통해)\s*(?:한\s*번\s*더|다시|재차)?\s*소개(?:합니다|드립니다|하는 글입니다)/.test(context))return 'attribution-context';
+  return '';
+ }
+ function findSharedFooter(){
+  let last=out.lastElementChild;
+  while(footerBlank(last))last=last.previousElementSibling;
+  const existing=newsletterParagraph(last)?last:null;
+  if(existing){last=existing.previousElementSibling;while(footerBlank(last))last=last.previousElementSibling;}
+  if(!last)return {block:null,image:null,existing,reason:'no-content',candidate:false};
+  const imgs=last.matches('img')?[last]:[...last.querySelectorAll('img')];
+  if(imgs.length!==1||last.matches('table,ul,ol,blockquote')||last.querySelector('iframe,object,embed,video,audio,svg,canvas,hr,table,ul,ol'))return {block:null,image:null,existing,reason:'no-terminal-image',candidate:false};
+  const img=imgs[0];
+  // A real caption or any other substantive content after the image must
+  // never be removed. Leading text in a media paragraph is allowed.
+  for(let node=img;node&&node!==last;node=node.parentNode){
+   for(let n=node.nextSibling;n;n=n.nextSibling){if(!emptyTailNode(n))return {block:null,image:img,existing,reason:'content-after-image',candidate:false};}
+  }
+  const identity=imageIdentity(img,last);
+  const reason=identity||(confirmLastImage?'manual-confirmation':'unknown-identity');
+  return {block:identity||confirmLastImage?last:null,image:img,existing,reason,candidate:true};
+ }
+ function isSharedFooter(el){return !!el&&findSharedFooter().block===el;}
  // Explicit line breaks and blank paragraphs are counted first. A block
  // boundary counts as one only when no explicit break represents that gap.
  // Keep preserved media/list/table contents untouched.
@@ -263,21 +326,11 @@ function convert(html,baseUrl=""){
   // immediately above it, regardless of the original or expanded gap.
   // Do not match other final images, or a matching image in the middle of text.
   const isBlankFooterGap=el=>isFlow(el)&&el.tagName==='P'&&onlyWhitespace(el.textContent)&&!el.querySelector('a[href]');
-  function isSharedFooter(el){
-   if(!el||!onlyWhitespace(el.textContent))return false;
-   const imgs=el.matches('img')?[el]:[...el.querySelectorAll('img')];
-   if(imgs.length!==1||el.querySelector('iframe,object,embed,video,audio,svg,canvas,hr,table,ul,ol'))return false;
-   const img=imgs[0];
-   const src=img.getAttribute('src')||'';
-   return img.classList.contains('wp-image-42599')||/(?:^|\/)88x317\.png(?:[?#].*)?$/i.test(src);
-  }
-  let footer=out.lastElementChild;
-  while(footer&&isBlankFooterGap(footer))footer=footer.previousElementSibling;
-  if(isSharedFooter(footer)){
-   sharedFooterForNewsletter=footer;
+  const footer=findSharedFooter().block;
+  if(footer){
    const blanks=[];
    let before=footer.previousElementSibling;
-   while(before&&isBlankFooterGap(before)){
+   while(footerBlank(before)){
     blanks.push(before);before=before.previousElementSibling;
    }
    // With no preceding content, the final opening pass handles the gap.
@@ -372,24 +425,13 @@ function convert(html,baseUrl=""){
  if(sourceDividerCount!==nativeDividerCount+remainingDividerCount)notes.add('변환 전후 구분선 개수가 다릅니다.');
  if(remainingDividerCount)notes.add('표·목록 등 내부의 일부 구분선은 원본 구조를 유지했습니다.');
  const dividerCounts={before:sourceDividerCount,converted:nativeDividerCount,remaining:remainingDividerCount};
- // Add the fixed newsletter invitation only after the recognized final
- // shared image. Run after all spacing rules so no extra gap is inserted.
- // Use the same text paragraph and ordinary hyperlink format as Brunch.
- let newsletterAdded=false;
- if(sharedFooterForNewsletter&&sharedFooterForNewsletter.parentNode===out){
-  const p=doc.createElement('p');p.className='wrap_item item_type_text';p.setAttribute('style',P_STYLE);
-  const a=doc.createElement('a');a.setAttribute('href',NEWSLETTER_URL);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');
-  a.setAttribute('style','color: rgb(0, 198, 190); text-decoration: underline 0.5px; text-underline-offset: 2px;');a.textContent='뉴스레터';
-  p.append(doc.createTextNode('모비인사이드의\u00a0'),a,doc.createTextNode('를 구독해보세요'));
-  sharedFooterForNewsletter.after(p);newsletterAdded=true;
- }
- // Normalize ONLY the opening, after all other transformations. Discard
- // original leading whitespace without counting it or adjusting a variable gap.
- // In a normal paragraph use two explicit leading BRs in the same block,
- // avoiding an additional paragraph boundary at the editor's insertion point.
+ // Opening normalization is independent of the original number of breaks.
+ // Use two independent body paragraphs with one non-breaking space each.
+ // Unlike bare leading BR elements, these have actual text content and may
+ // survive editor paste normalization. Never modify other body blocks.
  function normalizeOpening(){
-  const WS=/[\s\u200B-\u200D\u2060\uFEFF]/g;
-  const prefix=/^[\s\u200B-\u200D\u2060\uFEFF]+/u;
+  const WS=/[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g;
+  const prefix=/^[\s\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]+/u;
   const flow=/^(P|H[1-6])$/;
   const protectedSelector=MEDIA+',a[href],hr,table,ul,ol,figure,blockquote';
   function emptyOpeningBlock(el){return flow.test(el.tagName)&&!el.textContent.replace(WS,'')&&!el.querySelector(protectedSelector);}
@@ -413,24 +455,51 @@ function convert(html,baseUrl=""){
    return false;
   }
   if(flow.test(first.tagName)&&!first.querySelector(MEDIA))strip(first);
-  let mode;
-  const breaks=[doc.createElement('br'),doc.createElement('br')];
-  if(first.tagName==='P'&&first.classList.contains('wrap_item')&&!first.querySelector(MEDIA)){
-   first.prepend(...breaks);mode='inline-two-br';
-  }else{
-   // Keep a heading, image, divider or preserved block unchanged. A separate
-   // body paragraph holds the two breaks, instead of inheriting heading size.
+  for(let i=0;i<2;i++){
    const p=doc.createElement('p');p.className='wrap_item item_type_text';p.setAttribute('style',P_STYLE);
-   p.append(...breaks);out.insertBefore(p,first);mode='separate-two-br';
+   p.textContent='\u00a0';out.insertBefore(p,first);
   }
-  spacingDiagnostics.unshift({kind:'start',target:2,after:2,clipboardBreaks:2,mode,exception:'discard-original-and-insert-two'});
+  spacingDiagnostics.unshift({kind:'start',target:2,after:2,clipboardBlankParagraphs:2,mode:'two-independent-nbsp-paragraphs',exception:'discard-original-and-insert-two'});
  }
  normalizeOpening();
+ // Run the invitation pass LAST, independently of the spacing pass.
+ // Use a regular Brunch text paragraph and anchor, not a synthetic image block.
+ const finalFooter=findSharedFooter();
+ let newsletterAdded=false,newsletterPresent=false;
+ if(finalFooter.block){
+  const block=finalFooter.block;
+  const image=finalFooter.image;
+  // The license image block is known to contain only one image and no text.
+  // Remove empty siblings after its image, including embedded BRs, without
+  // modifying the image, its attributes, or its surrounding link/figure.
+  let removedInside=0;
+  for(let node=image;node&&node!==block;node=node.parentNode){
+   for(let n=node.nextSibling;n&&emptyTailNode(n);){const next=n.nextSibling;n.remove();removedInside++;n=next;}
+  }
+  // Canonicalize the final CTA even if an old copy of it exists, so there
+  // can be no leading/trailing BRs within the CTA itself.
+  const p=doc.createElement('p');p.className='wrap_item item_type_text';p.setAttribute('style',P_STYLE);
+  const a=doc.createElement('a');a.setAttribute('href',NEWSLETTER_URL);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');
+  a.setAttribute('style','color: rgb(0, 198, 190); text-decoration: underline 0.5px; text-underline-offset: 2px;');a.textContent='뉴스레터';
+  p.append(doc.createTextNode('모비인사이드의\u00a0'),a,doc.createTextNode('를 구독해보세요'));
+  newsletterAdded=!finalFooter.existing||finalFooter.existing.querySelectorAll('a[href]').length===0;
+  let removedAfter=0;
+  for(let tail=block.nextSibling;tail;){
+   const next=tail.nextSibling;
+   if(tail===finalFooter.existing||emptyTailNode(tail)||footerBlank(tail.nodeType===1?tail:null)){tail.remove();removedAfter++;}
+   tail=next;
+  }
+  block.after(p);
+  newsletterPresent=p.previousSibling===block&&p===out.lastChild&&p.querySelector('a[href]')?.getAttribute('href')===NEWSLETTER_URL&&p.textContent.replace(/\s+/g,' ').trim()===NEWSLETTER_TEXT;
+  spacingDiagnostics.push({kind:'footer-after',removedInside,removedAfter,after:0,exception:'newsletter-directly-after-footer'});
+
+ }
+ const footerDetection={reason:finalFooter.reason,candidate:finalFooter.candidate,matched:!!finalFooter.block,lastImage:finalFooter.image?{src:(finalFooter.image.getAttribute('src')||'').slice(0,1200),className:finalFooter.image.className,width:finalFooter.image.getAttribute('width'),height:finalFooter.image.getAttribute('height'),filename:finalFooter.image.getAttribute('data-filename'),dataSrc:finalFooter.image.getAttribute('data-src')}:null};
  const outputCounts={images:out.querySelectorAll('img').length,links:out.querySelectorAll('a[href]').length,media:out.querySelectorAll('iframe,object,embed,video,audio').length};
  const links=Array.from(root.querySelectorAll('a[href]'),a=>({text:a.textContent.trim()||a.querySelector('img')?.getAttribute('alt')||'이미지 링크',href:a.getAttribute('href'),original:a.outerHTML}));
  const outputLinks=Array.from(out.querySelectorAll('a[href]'),a=>({text:a.textContent.trim()||a.querySelector('img')?.getAttribute('alt')||'이미지 링크',href:a.getAttribute('href'),html:a.outerHTML}));
  for(const k of Object.keys(inputCounts))if(inputCounts[k]+(k==='links'&&newsletterAdded?1:0)!==outputCounts[k])notes.add('변환 전후 '+({images:'이미지',links:'링크',media:'영상'}[k])+' 개수가 다릅니다.');
- return {html:parts.prefix+out.innerHTML+parts.suffix,fragment:out.innerHTML,inputCounts,outputCounts,links,outputLinks,spacingDiagnostics,dividerCounts,dividerDiagnostics,newsletterAdded,notes:[...notes]};
+ return {html:parts.prefix+out.innerHTML+parts.suffix,fragment:out.innerHTML,inputCounts,outputCounts,links,outputLinks,spacingDiagnostics,dividerCounts,dividerDiagnostics,newsletterAdded,newsletterPresent,footerDetection,notes:[...notes]};
 }
 function eventCopy(html,plain){let fired=false;const handler=e=>{if(!e.clipboardData)return;e.preventDefault();e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',plain);fired=true;};const temp=document.createElement('textarea');temp.value=plain||' ';temp.style.cssText='position:fixed;left:-10000px;top:0';document.body.append(temp);temp.select();document.addEventListener('copy',handler,true);try{document.execCommand('copy');}catch{}finally{document.removeEventListener('copy',handler,true);temp.remove();}return fired;}
 
@@ -438,17 +507,20 @@ let saved=null;
 function render(){const r=saved.result;const stats=$('stats');stats.replaceChildren();stats.hidden=false;
  for(const [k,label] of [['images','이미지'],['links','링크'],['media','영상·오디오']]){const name=document.createElement('span'),val=document.createElement('b');name.textContent=label;const added=k==='links'&&r.newsletterAdded?1:0;val.textContent=r.inputCounts[k]+'개 → '+r.outputCounts[k]+'개'+(added?' (뉴스레터 +1)':'');val.className=r.inputCounts[k]+added===r.outputCounts[k]?'good':'bad';stats.append(name,val);}
  if(r.dividerCounts.before||r.dividerCounts.converted){const name=document.createElement('span'),val=document.createElement('b');name.textContent='구분선';val.textContent=r.dividerCounts.before+'개 → '+r.dividerCounts.converted+'개 변환'+(r.dividerCounts.remaining?' · 원본 유지 '+r.dividerCounts.remaining+'개':'');val.className=r.dividerCounts.before===r.dividerCounts.converted?'good':'bad';stats.append(name,val);}
- if(r.newsletterAdded){const name=document.createElement('span'),val=document.createElement('b');name.textContent='뉴스레터 문구';val.textContent='자동 추가 완료';val.className='good';stats.append(name,val);}
- $('info').textContent='HTML 수집 및 변환 완료 · V7.16';$('warning').textContent=r.notes.join(' ');$('result').value=r.html;$('copy').disabled=false;$('rawCopy').disabled=false;
+ {const name=document.createElement('span'),val=document.createElement('b');name.textContent='뉴스레터 문구';val.textContent=r.newsletterPresent?(r.newsletterAdded?'자동 추가 완료':'기존 문구 유지'):(r.footerDetection.candidate?'공통 이미지 확인 필요 · 이미지 유지':'공통 이미지 없음 또는 위치 확인 필요');val.className=r.newsletterPresent?'good':'';stats.append(name,val);}
+ {const name=document.createElement('span'),val=document.createElement('b');name.textContent='본문 시작 빈 줄 (복사 HTML)';const opening=r.spacingDiagnostics.find(x=>x.kind==='start');val.textContent=opening?'2개 고정':'본문 없음';val.className=opening?'good':'';stats.append(name,val);}
+ $('footerFallback').hidden=!(r.footerDetection.candidate&&(!r.newsletterPresent||saved.confirmFooter));$('confirmFooter').textContent=saved.confirmFooter?'공통 이미지 지정 취소':'마지막 이미지를 공통 이미지로 지정';
+ $('info').textContent='HTML 수집 및 변환 완료 · V7.19';$('warning').textContent=r.notes.join(' ');$('result').value=r.html;$('copy').disabled=false;$('rawCopy').disabled=false;
  $('links').replaceChildren();$('linkDetails').hidden=false;$('diagnose').disabled=false;
  if(!r.links.length){$('links').textContent='원본 클립보드 HTML에서 링크를 발견하지 못했습니다.';}
  for(const link of r.links){const d=document.createElement('p');const title=document.createElement('b');title.textContent=link.text;const address=document.createElement('code');address.textContent=link.href;d.append(title,document.createElement('br'),address);$('links').append(d);}
 }
-function reconvert(){if(!saved)return;try{saved.result=convert(saved.html,$('baseUrl').value.trim());render();}catch(e){$('warning').textContent='변환 오류: '+e.message;$('copy').disabled=true;}}
-$('source').addEventListener('paste',e=>{e.preventDefault();const html=e.clipboardData.getData('text/html'),plain=e.clipboardData.getData('text/plain');$('source').value=plain;$('status').textContent='';if(!html){saved=null;$('info').textContent='HTML 서식이 없는 텍스트입니다. 워드프레스에서 본문을 다시 복사하세요.';$('copy').disabled=true;$('rawCopy').disabled=true;$('stats').hidden=true;$('result').value='';$('linkDetails').hidden=true;return;}saved={html,plain,result:null};reconvert();});
-$('source').addEventListener('input',()=>{saved=null;$('copy').disabled=true;$('rawCopy').disabled=true;$('stats').hidden=true;$('linkDetails').hidden=true;$('result').value='';$('warning').textContent='';$('info').textContent='원본을 다시 붙여넣어 주세요.';});
+function reconvert(){if(!saved)return;try{saved.result=convert(saved.html,$('baseUrl').value.trim(),!!saved.confirmFooter);render();}catch(e){$('warning').textContent='변환 오류: '+e.message;$('copy').disabled=true;}}
+$('source').addEventListener('paste',e=>{e.preventDefault();const html=e.clipboardData.getData('text/html'),plain=e.clipboardData.getData('text/plain');$('source').value=plain;$('status').textContent='';if(!html){saved=null;$('info').textContent='HTML 서식이 없는 텍스트입니다. 워드프레스에서 본문을 다시 복사하세요.';$('copy').disabled=true;$('rawCopy').disabled=true;$('stats').hidden=true;$('footerFallback').hidden=true;$('result').value='';$('linkDetails').hidden=true;return;}saved={html,plain,result:null,confirmFooter:false};reconvert();});
+$('source').addEventListener('input',()=>{saved=null;$('copy').disabled=true;$('rawCopy').disabled=true;$('stats').hidden=true;$('footerFallback').hidden=true;$('linkDetails').hidden=true;$('result').value='';$('warning').textContent='';$('info').textContent='원본을 다시 붙여넣어 주세요.';});
 $('baseUrl').addEventListener('change',reconvert);
-async function copy(raw=false){if(!saved||(!raw&&!saved.result))return;const html=raw?saved.html:saved.result.html,basePlain=raw||!saved.plain.trim()?saved.plain:'\r\n'.repeat(saved.result.spacingDiagnostics.some(x=>x.kind==='start')?2:0)+saved.plain.replace(/^[\s\u200B-\u200D\u2060\uFEFF]+/u,'');const plain=!raw&&saved.result.newsletterAdded?basePlain.replace(/[\s\u200B-\u200D\u2060\uFEFF]+$/u,'')+'\r\n'+NEWSLETTER_TEXT:basePlain;let ok=eventCopy(html,plain);if(!ok){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);ok=true;}catch{}}$('status').textContent=ok?(raw?'원본 HTML 재복사 완료. ':'브런치용 HTML 복사 완료. ')+'브런치 글쓰기 화면에 Ctrl+V 하세요.':'복사 실패. 브라우저 클립보드 권한을 확인해 주세요.';}
+$('confirmFooter').addEventListener('click',()=>{if(!saved?.result?.footerDetection.candidate)return;saved.confirmFooter=!saved.confirmFooter;reconvert();});
+async function copy(raw=false){if(!saved||(!raw&&!saved.result))return;const html=raw?saved.html:saved.result.html,basePlain=raw||!saved.plain.trim()?saved.plain:'\r\n'.repeat(saved.result.spacingDiagnostics.some(x=>x.kind==='start')?2:0)+saved.plain.replace(/^[\s\u200B-\u200D\u2060\uFEFF]+/u,'');const plain=!raw&&saved.result.newsletterPresent?basePlain.replace(/[\s\u200B-\u200D\u2060\uFEFF]+$/u,'').replace(/모비인사이드의[\s\u00a0]+뉴스레터를 구독해보세요$/u,'').replace(/[\s\u200B-\u200D\u2060\uFEFF]+$/u,'')+'\r\n'+NEWSLETTER_TEXT:basePlain;let ok=eventCopy(html,plain);if(!ok){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);ok=true;}catch{}}$('status').textContent=ok?(raw?'원본 HTML 재복사 완료. ':'브런치용 HTML 복사 완료. ')+'브런치 글쓰기 화면에 Ctrl+V 하세요.':'복사 실패. 브라우저 클립보드 권한을 확인해 주세요.';}
 $('copy').addEventListener('click',()=>copy(false));$('rawCopy').addEventListener('click',()=>copy(true));$('reset').addEventListener('click',()=>location.reload());
-$('diagnose').addEventListener('click',async()=>{if(!saved?.result)return;const r=saved.result;const text=JSON.stringify({version:'V7.16',counts:{before:r.inputCounts,after:r.outputCounts},sourceLinks:r.links,convertedLinks:r.outputLinks,spacing:r.spacingDiagnostics,dividers:r.dividerCounts,dividerDetails:r.dividerDiagnostics,newsletterAdded:r.newsletterAdded,notes:r.notes},null,2);let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();} $('status').textContent=ok?'링크·줄바꿈 진단 결과 복사 완료. 채팅창에 붙여넣어 주세요.':'복사 실패';});
+$('diagnose').addEventListener('click',async()=>{if(!saved?.result)return;const r=saved.result;const text=JSON.stringify({version:'V7.19',counts:{before:r.inputCounts,after:r.outputCounts},sourceLinks:r.links,convertedLinks:r.outputLinks,spacing:r.spacingDiagnostics,dividers:r.dividerCounts,dividerDetails:r.dividerDiagnostics,newsletterAdded:r.newsletterAdded,newsletterPresent:r.newsletterPresent,footerDetection:r.footerDetection,notes:r.notes},null,2);let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();} $('status').textContent=ok?'링크·줄바꿈 진단 결과 복사 완료. 채팅창에 붙여넣어 주세요.':'복사 실패';});
 </script></body></html>
