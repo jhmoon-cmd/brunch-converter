@@ -53,7 +53,7 @@ function convert(html,baseUrl="",confirmLastImage=false){
  const root=source.content, doc=root.ownerDocument;
  const out=doc.createElement('div'), colors=new Set(), backgrounds=new Set(), notes=new Set();
  const mediaEntries=[];
- const blueHeadings=new WeakSet(), purpleHeadings=new WeakSet();
+ const blueHeadings=new WeakSet(), purpleHeadings=new WeakSet(), blackH5Headings=new WeakSet();
  const spacingDiagnostics=[];
 
  const mediaTags=new Set(['IFRAME','OBJECT','EMBED','VIDEO','AUDIO']);
@@ -138,7 +138,35 @@ function convert(html,baseUrl="",confirmLastImage=false){
   }
   visit(root);
  }
+ // New rule applies only to H5 whose entire visible text is black and bold.
+ // WordPress supplies #111 on the H5 itself, with explicit #000 on its text.
+ function isBlackBoldH5(origin){
+  if(!origin||origin.tagName!=='H5'||origin.querySelector(MEDIA))return false;
+  const black=new Set(['rgb(0, 0, 0)','black']);
+  let hasText=false,valid=true;
+  function visit(node,fg='rgb(0, 0, 0)',bold=false){
+   if(!valid)return;
+   if(node.nodeType===3){
+    if(node.nodeValue.trim()){hasText=true;if(!bold||!black.has(fg))valid=false;}
+    return;
+   }
+   if(node.nodeType!==1)return;
+   const own=normalizedColor(node.style.color||node.getAttribute('color'));
+   // Treat the standard WP heading theme color as black only at the H5 root.
+   if(node===origin&&own==='rgb(17, 17, 17)')fg='rgb(0, 0, 0)';
+   else if(own&&!transparent(own))fg=own;
+   else if(node.tagName==='A')fg='unspecified-link-color';
+   const w=node.style.fontWeight;
+   if(w==='normal'||w==='lighter'||(w!==''&&Number(w)>0&&Number(w)<600))bold=false;
+   else if(w==='bold'||w==='bolder'||Number(w)>=600||['B','STRONG'].includes(node.tagName))bold=true;
+   if(highlightOf(node)){valid=false;return;}
+   for(const child of node.childNodes)visit(child,fg,bold);
+  }
+  visit(origin);
+  return hasText&&valid;
+ }
  function paragraph(content,origin){
+  const blackH5=isBlackBoldH5(origin);
   if(origin)content=styled(origin,content,true);
   const counts={blue:0,purple:0,other:0};
   function countColors(node,inherited=''){
@@ -151,10 +179,10 @@ function convert(html,baseUrl="",confirmLastImage=false){
   const allBlue=counts.blue>0&&counts.purple===0&&counts.other===0;
   const allPurple=counts.purple>0&&counts.blue===0&&counts.other===0;
   const originalTag=origin&&/^H[1-6]$/.test(origin.tagName)?origin.tagName.toLowerCase():'p';
-  const tag=allBlue?'h2':allPurple?'h3':originalTag;
+  const tag=allBlue?'h2':allPurple||blackH5?'h3':originalTag;
   const p=doc.createElement(tag);p.className='wrap_item item_type_text';p.setAttribute('style',P_STYLE);
   if(tag==='h2'){p.style.fontSize='21pt';p.style.lineHeight='29.5pt';p.style.fontWeight='normal';}
-  else if(tag==='h3'){p.style.fontSize='14pt';p.style.lineHeight='21.5pt';p.style.fontWeight='normal';}
+  else if(tag==='h3'){p.style.fontSize='14pt';p.style.lineHeight='21.5pt';p.style.fontWeight='normal';if(blackH5)p.style.color='#333333';}
   else if(tag!=='p'){p.style.fontSize=safeSize(origin.style.fontSize)||({h1:'32px',h4:'20px',h5:'18px',h6:'16px'}[tag]);p.style.lineHeight=origin.style.lineHeight||'1.4';p.style.fontWeight=origin.style.fontWeight||'bold';}
   const baseSize=origin?safeSize(origin.style.fontSize):'15px';
   function applySizes(node,inherited=''){
@@ -162,7 +190,8 @@ function convert(html,baseUrl="",confirmLastImage=false){
    let fg=inherited;
    if(node.nodeType===1){
     const own=normalizedColor(node.style.color);fg=own||inherited;
-    if((allBlue&&fg===BLUE)||(allPurple&&fg===PURPLE)){node.style.removeProperty('font-size');}
+    if(blackH5){node.style.removeProperty('font-size');if(own)node.style.color='#333333';}
+    else if((allBlue&&fg===BLUE)||(allPurple&&fg===PURPLE)){node.style.removeProperty('font-size');}
     else if(fg===BLUE){
      if(own===BLUE)node.style.fontSize='21pt';else node.style.removeProperty('font-size');
     }else if(fg===PURPLE){
@@ -173,10 +202,14 @@ function convert(html,baseUrl="",confirmLastImage=false){
    for(const child of node.childNodes)applySizes(child,fg);
   }
   applySizes(content);
+  if(blackH5){
+   const span=wrap('span',content);span.style.color='#333333';span.style.fontWeight='bold';content=span;
+  }
   strengthenBold(content);
   p.append(content);if(!p.hasChildNodes())p.append(doc.createElement('br'));out.append(p);
   if(counts.blue>0&&tag==='h2')blueHeadings.add(p);
   if(counts.purple>0&&tag==='h3')purpleHeadings.add(p);
+  if(blackH5)blackH5Headings.add(p);
  }
  function blocks(parent){
   let pending=doc.createDocumentFragment();
@@ -306,7 +339,23 @@ function convert(html,baseUrl="",confirmLastImage=false){
     const p=doc.createElement('p');p.className='wrap_item item_type_text';p.setAttribute('style',P_STYLE);p.append(doc.createElement('br'));out.insertBefore(p,before||null);
    }
   }
-  let prev=null,blank=0;
+  let prev=null,blank=0,gapBlanks=[];
+  // Strip only edge break tokens. Text, links and media are never removed.
+  function trimH5GapEdge(el,side){
+   if(!el||!isFlow(el))return;
+   const t=tokens(el),selected=[];
+   if(side==='leading'){
+    for(let i=0;i<t.length&&t[i].type==='break';i++)selected.push(t[i]);
+   }else{
+    for(let i=t.length-1;i>=0&&t[i].type==='break';i--)selected.unshift(t[i]);
+   }
+   for(const token of selected.reverse()){
+    if(token.node.nodeType===3){
+     const len=token.node.nodeValue.slice(0,token.end).endsWith('\r\n')?2:1;
+     token.node.deleteData(token.end-len,len);
+    }else token.node.remove();
+   }
+  }
   function gap(next){
    // The opening gap is normalized separately, never expanded by the usual map.
    if(!prev)return;
@@ -315,12 +364,20 @@ function convert(html,baseUrl="",confirmLastImage=false){
    const boundary=!!(prev&&next);
    const n=explicit||(boundary?1:0);
    const blue=!!prev&&blueHeadings.has(prev.el), purple=!!prev&&purpleHeadings.has(prev.el);
+   // Existing divider/footer passes still take precedence when the gap overlaps.
+   if(blackH5Headings.has(prev.el)){
+    for(const el of gapBlanks)if(!el.querySelector('a[href],'+MEDIA))el.remove();
+    trimH5GapEdge(prev.el,'trailing');
+    trimH5GapEdge(next?.el,'leading');
+    if(n&&spacingDiagnostics.length<200)spacingDiagnostics.push({kind:'between',previous:prev.el.textContent.trim().slice(0,70),next:next?.el.textContent.trim().slice(0,70)||'',trailing,blankParagraphs:blank,leading,boundary:boundary&&!explicit?1:0,before:n,after:0,added:0,exception:'black-bold-h5-to-h3-zero-gap'});
+    return;
+   }
    const keep=purple||(blue&&n===1);
    const after=keep?n:target(n), extra=after-n;
    if(extra>0)addBlank(next?next.el:null,extra);
    if(n&&spacingDiagnostics.length<200)spacingDiagnostics.push({kind:'between',previous:prev?.el.textContent.trim().slice(0,70)||'',next:next?.el.textContent.trim().slice(0,70)||'',trailing,blankParagraphs:blank,leading,boundary:boundary&&!explicit?1:0,before:n,after,added:extra,exception:purple?'purple-h3':blue&&n===1?'blue-h2-single':''});
   }
-  for(const row of rows){if(row.blank){blank+=row.blank;continue;}gap(row);prev=row;blank=0;}
+  for(const row of rows){if(row.blank){blank+=row.blank;gapBlanks.push(row.el);continue;}gap(row);prev=row;blank=0;gapBlanks=[];}
   gap(null);
   const onlyWhitespace=value=>!value.replace(/[\s\u200B-\u200D\u2060\uFEFF]/g,'');
   // The shared footer image alone receives exactly one empty Brunch paragraph
