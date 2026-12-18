@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brunch Converter | V7.24</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brunch Converter | V7.28</title><style>
 :root{color-scheme:light;--ink:#191f28;--sub:#6b7684;--border:#e5e8eb;--blue:#3182f6;--surface:#fff;--canvas:#f6f7f9;--green:#16835d;--warn:#b54708}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
@@ -23,7 +23,7 @@ button{display:inline-flex;align-items:center;justify-content:center;border:1px 
 #stats > span:nth-child(7):nth-last-child(6), #stats > b:nth-child(8):nth-last-child(5) { display: none; }
 </style><link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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"></head>
 <body><main class="shell">
-<header><div class="identity"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="brand">Brunch Converter</div><div class="brand-sub">WordPress &rarr; Brunch</div></div></div><span class="version">V7.24 &middot; Newsletter</span></header>
+<header><div class="identity"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="brand">Brunch Converter</div><div class="brand-sub">WordPress &rarr; Brunch</div></div></div><span class="version">V7.28 &middot; Newsletter</span></header>
 <section class="hero"><div class="eyebrow">CONTENT WORKSPACE</div><h1>서식은 그대로, 간편하게.</h1><p>워드프레스 본문을 브런치 발행 양식으로 변환합니다.</p></section>
 <section class="panel" aria-label="Converter">
 <div class="section-head"><h2 id="sourceTitle"><span class="number">01</span>워드프레스 본문</h2><button id="reset">초기화</button></div>
@@ -34,7 +34,7 @@ button{display:inline-flex;align-items:center;justify-content:center;border:1px 
 </section>
 <div class="features"><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>색상 변환</span><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>제목 및 줄바꿈</span><span class="feature"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>이미지 및 링크</span></div>
 <details class="advanced"><summary><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="17" r="2.5" fill="white" stroke="currentColor" stroke-width="1.6"/></svg><span class="summary-text">변환 규칙 및 상세 설정</span></summary><div class="advanced-content"><details><summary>변환 규칙</summary><div class="rules"><div><b style="color:#2E75B6">#2E75B6</b> → <b style="color:#2E84B6">#2E84B6</b> · 제목 2 (21pt)</div><div><b style="color:#050099">#050099</b> → <b style="color:#5C5CB2">#5C5CB2</b> · 제목 3 (14pt) + 볼드</div><div><span style="color:#FF0000">#FF0000</span> → <span style="color:#EC4C6A">#EC4C6A</span></div><div><span style="background:#FCF8E3">#FCF8E3 배경</span> → <b style="color:#F6665B">#F6665B + 볼드</b> · 배경 제거</div><div>본문 맨 앞: 원본 앞 공백·줄바꿈 제거 후 독립된 빈 문단 2개 삽입</div><div>줄바꿈 1회 → 2회 / 2회 → 3회 / 3회 → 5회 / 그 외 유지</div><div>파란색 제목 2 바로 아래 줄바꿈 1회는 유지 / 보라색 제목 3 바로 아래는 모든 줄바꿈 유지</div><div>워드프레스 가로선 → 브런치 구분선 (hr_type_6)</div><div>구분선 위·아래 빈 줄 2회 고정 / 마지막 구분선 바로 아래 빈 줄 0회 (본문 시작·공통 이미지 예외는 유지)</div><div>글 마지막 공통 이미지 (파일명·이미지 ID·88×31 크기·출처 문구로 식별) 바로 위: 빈 줄 1회 고정</div><div>글 마지막 공통 이미지 바로 아래: 뒤쪽 빈 줄 전부 제거 후 뉴스레터 구독 문구 및 링크 자동 추가</div></div></details><details><summary>상대주소 링크가 있는 경우 (선택)</summary><p class="muted">주소가 / 또는 ./ 로 시작할 때만 원본 게시글 URL을 입력하세요.</p><input id="baseUrl" type="url" placeholder="https://www.mobiinside.co.kr/..." aria-label="Original article URL"></details><details id="linkDetails" hidden><summary>원본 링크 목록 / 링크·줄바꿈 진단</summary><div id="links"></div><div class="buttons"><button id="diagnose" disabled>링크·줄바꿈 진단 결과 복사</button></div><p class="muted">원본·변환 링크 태그와 줄바꿈 계산 내역(앞뒤 문장 및 추가 횟수)을 비교합니다. 브런치 발행 화면은 직접 확인해야 합니다.</p></details><details><summary>변환 HTML 확인</summary><textarea id="result" class="mono" readonly></textarea></details><div class="buttons"><button id="rawCopy" disabled>원본 그대로 복사 (진단용)</button></div><p class="fineprint">개수 비교는 클립보드에서 읽은 HTML과 변환 HTML 기준입니다. 표·목록·이미지 캡션은 원본 구조를 우선 유지하며 그 안의 줄바꿈과 색상 변환은 적용하지 않을 수 있습니다. 실제 브런치 삽입 결과를 보장하지 않습니다. 브라우저는 네이티브 클립보드의 일부 메타데이터와 이미지 바이너리를 다시 복사할 수 없을 수 있습니다.</p></div></details>
-<footer class="footer"><span class="privacy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>본문은 브라우저 내부에서 처리됩니다.</span><span>V7.24 &middot; Local processing</span></footer>
+<footer class="footer"><span class="privacy"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>본문은 브라우저 내부에서 처리됩니다.</span><span>V7.28 &middot; Local processing</span></footer>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -586,51 +586,118 @@ function convert(html,baseUrl="",confirmLastImage=false){
 
  }
  const footerDetection={reason:finalFooter.reason,candidate:finalFooter.candidate,matched:!!finalFooter.block,lastImage:finalFooter.image?{src:(finalFooter.image.getAttribute('src')||'').slice(0,1200),className:finalFooter.image.className,width:finalFooter.image.getAttribute('width'),height:finalFooter.image.getAttribute('height'),filename:finalFooter.image.getAttribute('data-filename'),dataSrc:finalFooter.image.getAttribute('data-src')}:null};
- // Emit adjacent native Brunch circles for simple WordPress lists.
- // Keep complex lists intact so clipboard metadata cannot discard links or media.
+ // Separate UL fragments can represent a single pasted list.
  for(const ul of [...out.children].filter(el=>el.tagName==='UL')){
-  const items=[...ul.children];
-  // Only convert lists composed entirely of bold labels, one BR and plain descriptions.
-  function labelAndDescription(li){
+  if(!ul.parentNode)continue;
+  for(;;){
+   let next=ul.nextElementSibling;
+   const gap=[];
+   while(next?.tagName==='P'&&footerBlank(next)){gap.push(next);next=next.nextElementSibling;}
+   if(next?.tagName!=='UL'||ul.querySelector('ol,ul,'+MEDIA)||next.querySelector('ol,ul,'+MEDIA))break;
+   gap.forEach(p=>p.remove());
+   ul.append(...next.childNodes);
+   next.remove();
+  }
+  const bulletRed=COLOR_MAP.get('rgb(255, 0, 0)');
+  const isBulletRed=color=>['red','#f00','#ff0000','rgb(255,0,0)','rgb(236,76,106)','#ec4c6a'].includes((color||'').toLowerCase().replace(/\s/g,''));
+  const anchors=new WeakMap();
+  const isHeavy=w=>w==='bold'||w==='bolder'||Number(w)>=600;
+  function bulletData(li){
    if(li.tagName!=='LI')return null;
-   const nodes=[...li.childNodes].filter(n=>n.nodeType===1||(n.nodeType===3&&n.textContent.trim()));
-   const [label,br,...body]=nodes;
-   if(!['STRONG','B'].includes(label?.tagName)||label.children.length||br?.tagName!=='BR'||body.some(n=>n.nodeType!==3))return null;
-   const title=label.textContent.trim(),description=body.map(n=>n.textContent).join('').trim();
-   return title&&description?{title,description}:null;
+   const runs=[];
+   function visit(node,bold=false,highlight=false,red=false,link=null){
+    if(node.nodeType===3){
+     const text=node.textContent.replace(/[\s\u200b\ufeff]+/g,' ');
+     if(text)runs.push({text,bold,highlight,red,link});
+     return true;
+    }
+    if(node.nodeType!==1)return true;
+    if(node.tagName==='BR'){runs.push({space:true});return true;}
+    if(!['P','DIV','SPAN','B','STRONG','A'].includes(node.tagName))return false;
+    if(node.tagName==='A'){
+     if(!node.getAttribute('href'))return false;
+     link=node;
+    }
+    const s=node.style;
+    const ink=s?.color?isBulletRed(s.color):red;
+    const marked=highlight||s?.backgroundColor===HIGHLIGHT;
+    if(s&&!link&&(s.fontStyle==='italic'||s.textDecorationLine||s.backgroundColor&&s.backgroundColor!==HIGHLIGHT&&s.backgroundColor!=='rgb(255, 255, 255)'||s.color&&!ink&&!['rgb(34, 34, 34)','rgb(51, 51, 51)','rgb(0, 0, 0)'].includes(s.color)))return false;
+    const block=node.tagName==='P'||node.tagName==='DIV';
+    if(block)runs.push({space:true});
+    const heavy=bold||['STRONG','B'].includes(node.tagName)||isHeavy(s?.fontWeight);
+    for(const child of node.childNodes)if(!visit(child,heavy,marked,ink,link))return false;
+    if(block)runs.push({space:true});
+    return true;
+   }
+   for(const node of li.childNodes)if(!visit(node,isHeavy(li.style?.fontWeight),li.style?.backgroundColor===HIGHLIGHT,isBulletRed(li.style?.color)))return null;
+   const data=[];
+   let space=false,br=false;
+   for(const run of runs){
+    if(run.space){br=true;continue;}
+    const value=run.text.trim();
+    if(!value){space=true;continue;}
+    const prev=data.at(-1);
+    const label=br&&data.length===1&&(prev.styleType==='bold'||(prev.style?.color===bulletRed&&prev.data[0].styleType==='bold'))&&!run.bold;
+    if(label)data.push({type:'br'});
+    const prefix=prev&&!label&&(space||br||run.text.startsWith(' '))?' ':'';
+    const sameLink=prev&&anchors.get(prev)===run.link;
+    if(prefix&&run.link&&!sameLink)data.push({type:'text',text:prefix});
+    const text=(run.link&&!sameLink?'':prefix)+value;
+    if(run.highlight){
+     const last=(!run.link&&!anchors.has(prev)||sameLink)&&prev?.style?.color===CORAL?prev.data[0].data[0]:null;
+     if(last)last.text+=text;
+     else data.push({type:'text',style:{color:CORAL},data:[{type:'text',styleType:'bold',data:[{type:'text',text}]}]});
+     }else if(run.red){
+     const inner=run.bold?{type:'text',styleType:'bold',data:[{type:'text',text}]}:{type:'text',text};
+     data.push({type:'text',style:{color:bulletRed},data:[inner]});
+    }else if(!label&&prev&&(!run.link&&!anchors.has(prev)||sameLink)&&!prev.style&&!!prev.styleType===run.bold){
+     (run.bold?prev.data[0]:prev).text+=text;
+    }else data.push(run.bold?{type:'text',styleType:'bold',data:[{type:'text',text}]}:{type:'text',text});
+    if(run.link)anchors.set(data.at(-1),run.link);
+    space=run.text.endsWith(' ');br=false;
+   }
+   return data;
   }
-  const pairs=items.map(labelAndDescription);
-  if(pairs.length&&pairs.every(Boolean)){
-   const rows=pairs.map(({title,description},i)=>{
-    const p=doc.createElement('p'),bold=doc.createElement('b');
-    p.className='wrap_item item_type_bullet';
-    p.style.cssText=P_STYLE+'margin:'+(i?'0':'6.3px')+' auto 0;padding:0 19px 0 0;left:19px;position:relative;line-height:27px;white-space:normal;text-align:start;';
-    const data=[{type:'text',styleType:'bold',data:[{type:'text',text:title}]},{type:'br'},{type:'text',text:description}];
-    p.setAttribute('data-app',JSON.stringify({type:'bullet',kind:'circle',data}));
-    bold.style.fontWeight='700';
-    bold.textContent=title;
-    p.append(bold,doc.createElement('br'),doc.createTextNode(description));
-    return p;
-   });
-   ul.replaceWith(...rows);
-   continue;
-  }
-  if(!items.length||items.some(li=>li.tagName!=='LI'||li.querySelector('*:not(br):not(p)')||li.querySelectorAll('p').length>1))continue;
-  const bullets=[];
-  for(const li of items){
-   const copy=li.cloneNode(true);
-   while(copy.lastChild?.nodeName==='BR')copy.lastChild.remove();
-   if(copy.querySelector('br'))break;
-   const text=copy.textContent.trim();
-   if(!text)continue;
+  const entries=[...ul.children].map(bulletData);
+  if(entries.some(entry=>!entry))continue;
+  const rows=entries.filter(entry=>entry.length).map((data,i)=>{
    const p=doc.createElement('p');
    p.className='wrap_item item_type_bullet';
-   p.setAttribute('data-app',JSON.stringify({type:'bullet',kind:'circle',data:[{type:'text',text}]}));
-   p.style.cssText=P_STYLE+'margin:'+(bullets.length?'0':'6.3px')+' auto 0;padding:0 19px 0 0;left:19px;position:relative;line-height:27px;white-space:normal;text-align:start;';
-   p.textContent=text;
-   bullets.push(p);
-  }
-  if(bullets.length&&bullets.length===items.filter(li=>li.textContent.trim()).length)ul.replaceWith(...bullets);
+   p.style.cssText=P_STYLE+'margin:'+(i?'0':'6.3px')+' auto 0;padding:0 19px 0 0;left:19px;position:relative;line-height:27px;white-space:normal;text-align:start;';
+   // Linked paragraphs use HTML anchors. Plain text metadata would lose the URL.
+   if(!data.some(part=>anchors.has(part)))p.setAttribute('data-app',JSON.stringify({type:'bullet',kind:'circle',data}));
+   let current=null,dest=p;
+   for(const part of data){
+    const link=anchors.get(part)||null;
+    if(link!==current){
+     current=link;dest=p;
+     if(link){
+      dest=link.cloneNode(false);
+      dest.style.color='rgb(0, 198, 190)';
+      dest.style.textDecoration='underline';
+      p.append(dest);
+     }
+    }
+    if(part.type==='br')dest.append(doc.createElement('br'));
+    else if(part.style?.color===bulletRed){
+     const span=doc.createElement('span'),inner=part.data[0];
+     span.style.color=bulletRed;
+     if(inner.styleType==='bold'){
+      const bold=doc.createElement('b');bold.style.fontWeight='700';
+      bold.textContent=inner.data[0].text;span.append(bold);
+     }else span.textContent=inner.text;
+     dest.append(span);
+    }else if(part.style?.color===CORAL){
+     const span=doc.createElement('span'),bold=doc.createElement('b');
+     span.style.color=CORAL;bold.style.fontWeight='700';
+     bold.textContent=part.data[0].data[0].text;span.append(bold);dest.append(span);
+    }else if(part.styleType){
+     const b=doc.createElement('b');b.style.fontWeight='700';b.textContent=part.data[0].text;dest.append(b);
+    }else dest.append(doc.createTextNode(part.text));
+   }
+   return p;
+  });
+  if(rows.length)ul.replaceWith(...rows);
  }
  const outputCounts={images:out.querySelectorAll('img').length,links:out.querySelectorAll('a[href]').length,media:out.querySelectorAll('iframe,object,embed,video,audio').length};
  const links=Array.from(root.querySelectorAll('a[href]'),a=>({text:a.textContent.trim()||a.querySelector('img')?.getAttribute('alt')||'이미지 링크',href:a.getAttribute('href'),original:a.outerHTML}));
@@ -647,7 +714,7 @@ function render(){const r=saved.result;const stats=$('stats');stats.replaceChild
  {const name=document.createElement('span'),val=document.createElement('b');name.textContent='뉴스레터 문구';val.textContent=r.newsletterPresent?(r.newsletterAdded?'자동 추가 완료':'기존 문구 유지'):(r.footerDetection.candidate?'공통 이미지 확인 필요 · 이미지 유지':'공통 이미지 없음 또는 위치 확인 필요');val.className=r.newsletterPresent?'good':'';stats.append(name,val);}
  {const name=document.createElement('span'),val=document.createElement('b');name.textContent='본문 시작 빈 줄 (복사 HTML)';const opening=r.spacingDiagnostics.find(x=>x.kind==='start');val.textContent=opening?'2개 고정':'본문 없음';val.className=opening?'good':'';stats.append(name,val);}
  $('footerFallback').hidden=!(r.footerDetection.candidate&&(!r.newsletterPresent||saved.confirmFooter));$('confirmFooter').textContent=saved.confirmFooter?'공통 이미지 지정 취소':'마지막 이미지를 공통 이미지로 지정';
- $('info').textContent='HTML 수집 및 변환 완료 · V7.24';$('warning').textContent=r.notes.join(' ');$('result').value=r.html;$('copy').disabled=false;$('rawCopy').disabled=false;
+ $('info').textContent='HTML 수집 및 변환 완료 · V7.28';$('warning').textContent=r.notes.join(' ');$('result').value=r.html;$('copy').disabled=false;$('rawCopy').disabled=false;
  $('links').replaceChildren();$('linkDetails').hidden=false;$('diagnose').disabled=false;
  if(!r.links.length){$('links').textContent='원본 클립보드 HTML에서 링크를 발견하지 못했습니다.';}
  for(const link of r.links){const d=document.createElement('p');const title=document.createElement('b');title.textContent=link.text;const address=document.createElement('code');address.textContent=link.href;d.append(title,document.createElement('br'),address);$('links').append(d);}
@@ -659,5 +726,5 @@ $('baseUrl').addEventListener('change',reconvert);
 $('confirmFooter').addEventListener('click',()=>{if(!saved?.result?.footerDetection.candidate)return;saved.confirmFooter=!saved.confirmFooter;reconvert();});
 async function copy(raw=false){if(!saved||(!raw&&!saved.result))return;const html=raw?saved.html:saved.result.html,basePlain=raw||!saved.plain.trim()?saved.plain:'\r\n'.repeat(saved.result.spacingDiagnostics.find(x=>x.kind==='start')?.after||0)+saved.plain.replace(/^[\s\u200B-\u200D\u2060\uFEFF]+/u,'');const plain=!raw&&saved.result.newsletterPresent?basePlain.replace(/[\s\u200B-\u200D\u2060\uFEFF]+$/u,'').replace(/모비인사이드의[\s\u00a0]+뉴스레터를 구독해보세요$/u,'').replace(/[\s\u200B-\u200D\u2060\uFEFF]+$/u,'')+'\r\n'+NEWSLETTER_TEXT:basePlain;let ok=eventCopy(html,plain);if(!ok){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);ok=true;}catch{}}$('status').textContent=ok?(raw?'원본 HTML 재복사 완료. ':'브런치용 HTML 복사 완료. ')+'브런치 글쓰기 화면에 Ctrl+V 하세요.':'복사 실패. 브라우저 클립보드 권한을 확인해 주세요.';}
 $('copy').addEventListener('click',()=>copy(false));$('rawCopy').addEventListener('click',()=>copy(true));$('reset').addEventListener('click',()=>location.reload());
-$('diagnose').addEventListener('click',async()=>{if(!saved?.result)return;const r=saved.result;const text=JSON.stringify({version:'V7.24',counts:{before:r.inputCounts,after:r.outputCounts},sourceLinks:r.links,convertedLinks:r.outputLinks,spacing:r.spacingDiagnostics,dividers:r.dividerCounts,dividerDetails:r.dividerDiagnostics,newsletterAdded:r.newsletterAdded,newsletterPresent:r.newsletterPresent,footerDetection:r.footerDetection,notes:r.notes},null,2);let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();} $('status').textContent=ok?'링크·줄바꿈 진단 결과 복사 완료. 채팅창에 붙여넣어 주세요.':'복사 실패';});
+$('diagnose').addEventListener('click',async()=>{if(!saved?.result)return;const r=saved.result;const text=JSON.stringify({version:'V7.28',counts:{before:r.inputCounts,after:r.outputCounts},sourceLinks:r.links,convertedLinks:r.outputLinks,spacing:r.spacingDiagnostics,dividers:r.dividerCounts,dividerDetails:r.dividerDiagnostics,newsletterAdded:r.newsletterAdded,newsletterPresent:r.newsletterPresent,footerDetection:r.footerDetection,notes:r.notes},null,2);let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();} $('status').textContent=ok?'링크·줄바꿈 진단 결과 복사 완료. 채팅창에 붙여넣어 주세요.':'복사 실패';});
 </script></body></html>
